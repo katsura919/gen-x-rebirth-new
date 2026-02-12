@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -20,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, isMenuOpen }) => {
     }, []);
 
     return (
-        <header className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${isMenuOpen ? 'bg-transparent text-black' : isScrolled ? 'bg-white text-black' : 'bg-transparent text-white mix-blend-difference'}`}>
+        <header className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${isMenuOpen ? 'bg-transparent text-black' : isScrolled ? 'bg-white text-black' : 'bg-transparent text-white'}`}>
             <div className="grid-w h-20 items-center">
                 <div className="col-span-3 xl:col-span-2">
                     <a href="/" aria-label="Home">
@@ -38,28 +39,25 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, isMenuOpen }) => {
                 {/* Desktop Nav */}
                 <div className="hidden xl:flex col-span-10 justify-end gap-x-8 uppercase text-sm font-sans tracking-wide">
                     <div className="flex gap-x-8 items-center">
-                        <a href="#journey" className="relative group overflow-hidden">
-                            <div className="flex items-center transition-transform duration-300 group-hover:-translate-x-full">
-                                <span>Journey</span>
-                                <span className="absolute left-full pl-2 whitespace-nowrap normal-case font-serif italic">your path</span>
+                        <div className="group pointer-events-none">
+                            <a href="#journey" className="relative flex pointer-events-auto transition-opacity duration-500 ease-out hover:opacity-50 xl:pr-[0.8rem]">
+                                <span className="inline-block pointer-events-none">Works</span>
+                            </a>
+                        </div>
+                        <div className="group pointer-events-none">
+                            <a href="#about" className="relative flex pointer-events-auto transition-opacity duration-500 ease-out hover:opacity-50 xl:px-[0.8rem]">
+                                <span className="inline-block pointer-events-none">About</span>
+                            </a>
+                        </div>
+                        <div className="group pointer-events-none">
+                            <div className="relative flex cursor-pointer pointer-events-auto transition-opacity duration-500 ease-out hover:opacity-50 xl:pl-[0.8rem]">
+                                <span className="inline-block pointer-events-none">Contact</span>   
                             </div>
-                        </a>
-                        <a href="#about" className="relative group overflow-hidden">
-                            <div className="flex items-center transition-transform duration-300 group-hover:-translate-x-full">
-                                <span>About</span>
-                                <span className="absolute left-full pl-2 whitespace-nowrap normal-case font-serif italic">the work</span>
-                            </div>
-                        </a>
-                        <button onClick={onMenuToggle} className="relative group overflow-hidden">
-                            <div className="flex items-center transition-transform duration-300 group-hover:-translate-x-full">
-                                <span>Quiz</span>
-                                <span className="absolute left-full pl-2 whitespace-nowrap normal-case font-serif italic">start here</span>
-                            </div>
-                        </button>
+                        </div>
                     </div>
 
                     <div className="flex gap-x-1 ml-8">
-                        <a href="https://calendly.com/genxrebirth" target="_blank" rel="noopener noreferrer" className="font-serif italic normal-case">Book Call</a>
+                        <a href="https://calendly.com/genxrebirth" target="_blank" rel="noopener noreferrer" className="font-serif  upper-case">Book Call</a>
                     </div>
                 </div>
             </div>

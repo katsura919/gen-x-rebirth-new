@@ -5,15 +5,12 @@ import { motion } from 'framer-motion';
 
 export const Hero: React.FC = () => {
     return (
-        <section className="relative w-full h-screen text-white overflow-hidden bg-black">
+        <section className="relative w-full h-[100vh] text-white overflow-hidden bg-black">
             <div className="absolute inset-0">
-                <video
-                    src="https://www.prototypestudio.fr/wp-content/uploads/2025/04/prorotype_showreel_loop.mp4"
+                <img
+                    src="https://res.cloudinary.com/drpxke63n/image/upload/v1770885427/Angelic_Breath_m51skw.png"
+                    alt="Hero background"
                     className="w-full h-full object-cover opacity-80"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
                 />
                 <div className="absolute inset-0 bg-black/30"></div>
             </div>

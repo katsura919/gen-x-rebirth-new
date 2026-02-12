@@ -18,14 +18,14 @@ export const Logo: React.FC<{ className?: string }> = ({ className }) => (
             GEN X
         </text>
         <text
-            x="95"
+            x="110"
             y="35"
             fontFamily="Playfair Display, serif"
             fontSize="28"
             fontStyle="italic"
             fontWeight="300"
         >
-            Rebirth
+             Rebirth
         </text>
     </svg>
 );
